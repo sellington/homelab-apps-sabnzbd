@@ -1,0 +1,15 @@
+services:
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    network_mode: "container:gluetun"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - WEBUI_PORT=8090
+    volumes:
+      - /mnt/storage/sabnzbd/config:/config
+      - /mnt/storage/downloads:/downloads
+      - /mnt/storage/downloads/incomplete:/incomplete-downloads
+    restart: unless-stopped
